@@ -7,26 +7,22 @@ export default {
   theme: {
     extend: {
       colors: {
-        sage: "var(--color-sage)",
-        forest: "var(--color-forest)",
-        "forest-deep": "var(--color-forest-deep)",
-        ivory: "var(--color-ivory)",
-        sand: "var(--color-sand)",
-        olive: "var(--color-olive)",
-        charcoal: "var(--color-charcoal)",
-        "charcoal-muted": "var(--color-charcoal-muted)",
+        navy: "var(--color-navy)",
+        "navy-dark": "var(--color-navy-dark)",
+        sky: "var(--color-sky)",
         pure: "var(--color-white)",
+        ice: "var(--color-ice)",
+        "soft-blue": "var(--color-soft-blue)",
+        ink: "var(--color-ink)",
+        muted: "var(--color-muted)",
+        line: "var(--border-subtle)",
+        "line-strong": "var(--border-strong)",
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', "Georgia", "serif"],
-        heroSerif: ['"Playfair Display"', "Georgia", "serif"],
         sans: ['"Manrope"', "system-ui", "-apple-system", "sans-serif"],
       },
       maxWidth: {
         editorial: "82rem",
-      },
-      letterSpacing: {
-        editorial: "0.16em",
       },
     },
   },

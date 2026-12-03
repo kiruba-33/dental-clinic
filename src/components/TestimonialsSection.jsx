@@ -3,87 +3,91 @@ import { GOOGLE_REVIEWS_CONFIG } from "../data/clinicContent";
 import Reveal from "./Reveal";
 
 /**
- * Editorial testimonial container prepared for future Google Reviews integration.
- * Renders clearly marked placeholder slots until connected to the clinic's
- * verified Google Business profile (no fabricated ratings or patient names).
+ * Reusable review component prepared for verified Google Reviews integration.
+ * Renders clearly marked placeholders until live clinic review data is connected.
  */
 export default function TestimonialsSection({
   reviews = GOOGLE_REVIEWS_CONFIG.placeholders,
 }) {
   return (
-    <section className="border-t border-[var(--border-subtle)] bg-sand py-20 sm:py-24 lg:py-32">
+    <section className="border-t border-line bg-pure py-16 sm:py-20 lg:py-28">
       <div className="mx-auto max-w-editorial px-5 sm:px-8 lg:px-12">
-        {/* Header with Google Reviews readiness indicator */}
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-[var(--border-strong)] pb-10 lg:flex-row lg:items-end">
-          <div>
-            <div className="flex items-center gap-3.5">
-              <span className="h-px w-8 bg-sage" aria-hidden="true" />
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-forest">
-                05 — Patient Reflections
+        <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 lg:flex-row lg:items-end">
+          <Reveal variant="heading">
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-7 bg-sky" aria-hidden="true" />
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-navy">
+                Patient Feedback
               </p>
             </div>
-            <h2 className="mt-5 font-serif text-[2.1rem] leading-[1.12] tracking-[-0.01em] text-charcoal sm:text-[2.6rem] lg:text-[2.95rem]">
+            <h2 className="mt-4 text-[1.9rem] font-bold leading-[1.16] tracking-[-0.02em] text-navy sm:text-[2.35rem] lg:text-[2.75rem]">
               Real experiences. Real smiles.
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="inline-flex max-w-full items-center gap-3 self-start border border-[var(--border-strong)] bg-ivory/70 px-4 py-2.5 lg:self-auto">
+          <Reveal
+            variant="copy"
+            delayMs={90}
+            className="inline-flex max-w-full items-center gap-3 self-start rounded-[6px] border border-line bg-ice px-4 py-2.5 lg:self-auto"
+          >
             <FcGoogle className="h-5 w-5 shrink-0" aria-hidden="true" />
-            <div className="text-left">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-charcoal">
+            <div>
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-navy">
                 {GOOGLE_REVIEWS_CONFIG.integrationStatus}
               </p>
-              <p className="text-[11.5px] text-charcoal-muted">
+              <p className="text-[12px] text-muted">
                 Place ID: {GOOGLE_REVIEWS_CONFIG.placeIdPlaceholder}
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        {/* 3-column hairline editorial layout (no card boxes or fake ratings) */}
-        <Reveal
-          delayMs={80}
-          className="mt-12 grid grid-cols-1 divide-y divide-[var(--border-subtle)] md:grid-cols-3 md:divide-x md:divide-y-0"
-        >
+        {/* Gentle staggered testimonial entrances */}
+        <div className="mt-8 grid grid-cols-1 divide-y divide-line sm:mt-10 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {reviews.map((item, idx) => (
-            <article
+            <Reveal
               key={item.id}
-              className={`flex flex-col justify-between py-8 md:py-2 ${
+              as="article"
+              variant="copy"
+              delayMs={idx * 100}
+              className={`flex flex-col justify-between py-7 sm:py-8 lg:py-4 ${
                 idx === 0
-                  ? "md:pr-8 lg:pr-10"
+                  ? "lg:pr-10"
                   : idx === 1
-                    ? "md:px-8 lg:px-10"
-                    : "md:pl-8 lg:pl-10"
+                    ? "lg:px-10"
+                    : "lg:pl-10"
               }`}
             >
               <div>
-                <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.15em] text-sage">
-                  <span>{item.slotLabel}</span>
-                  <span>{item.source}</span>
+                <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <span className="text-sky">{item.slotLabel}</span>
+                  <span className="text-navy">{item.source}</span>
                 </div>
 
-                <blockquote className="mt-6 font-serif text-[1.25rem] leading-[1.5] text-charcoal">
+                <blockquote className="mt-5 text-[15.5px] font-normal leading-[1.72] text-ink">
                   “{item.quote}”
                 </blockquote>
               </div>
 
-              <footer className="mt-8 border-t border-[var(--border-subtle)] pt-4">
-                <p className="text-[14px] font-medium text-charcoal">
+              <footer className="mt-7 border-t border-line pt-4">
+                <p className="text-[14px] font-bold text-navy">
                   {item.author}
                 </p>
-                <p className="mt-0.5 text-[12.5px] text-charcoal-muted">
+                <p className="mt-0.5 text-[12.5px] font-medium text-muted">
                   {item.treatment}
                 </p>
               </footer>
-            </article>
+            </Reveal>
           ))}
-        </Reveal>
+        </div>
 
-        <p className="mt-10 text-[12.5px] text-charcoal-muted">
-          Note: All review slots above are intentionally left as placeholders and
-          will populate solely with verified patient reviews once connected to
-          Google Reviews.
-        </p>
+        <Reveal variant="copy" delayMs={120}>
+          <p className="mt-8 text-[13px] text-muted">
+            Review slots above are structured placeholders ready to display
+            verified patient feedback once Google Reviews integration is
+            connected.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

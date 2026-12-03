@@ -3,85 +3,380 @@
 @tailwind utilities;
 
 :root {
-  /* Provisional Brand Colour Palette — easily adjustable once final brand logo is ready */
-  --color-sage: #718777;
-  --color-forest: #263f35;
-  --color-forest-deep: #1d3129;
-  --color-ivory: #f7f5ef;
-  --color-sand: #e9e4d9;
-  --color-olive: #a6aa8c;
-  --color-charcoal: #252b27;
-  --color-charcoal-muted: #505852;
+  /* CMS Dental Care Official Brand Design Tokens (LOCKED) */
+  --color-navy: #174785;
+  --color-navy-dark: #113667;
+  --color-sky: #51b8e7;
   --color-white: #ffffff;
+  --color-ice: #f2f9fd;
+  --color-soft-blue: #dceff8;
+  --color-ink: #18324f;
+  --color-muted: #526579;
+  --border-subtle: #e2ecf3;
+  --border-strong: #c8dceb;
 
-  /* Editorial structural tokens */
-  --border-subtle: rgba(37, 43, 39, 0.12);
-  --border-strong: rgba(37, 43, 39, 0.24);
-  --border-ivory-subtle: rgba(247, 245, 239, 0.18);
-  --surface-placeholder: rgba(166, 170, 140, 0.16);
+  /* Motion Timing & Easing Tokens */
+  --ease-cms: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-nav: 400ms;
+  --dur-hero-text: 620ms;
+  --dur-hero-copy: 480ms;
+  --dur-hero-image: 1050ms;
+  --dur-reveal: 560ms;
+  --dur-img-reveal: 1050ms;
+  --dur-hover: 240ms;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    background-color: var(--color-white);
+    color: var(--color-ink);
     font-family: "Manrope", system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: var(--color-ivory);
-    color: var(--color-charcoal);
-    overflow-x: hidden;
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    /* clip preserves horizontal safety without breaking position: sticky */
+    overflow-x: clip;
     line-height: 1.65;
+    font-style: normal;
   }
 
   h1,
   h2,
   h3,
-  .font-serif {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
+  h4 {
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
     font-style: normal;
   }
 
   ::selection {
-    background-color: var(--color-sage);
+    background-color: var(--color-sky);
     color: var(--color-white);
   }
 }
 
-/* Full-viewport hero sizing with 100vh fallback */
+/* Full-viewport hero sizing with 100vh fallback.
+   Mobile (< 768px) stays in normal flow so touch scrolling never locks or clips. */
 .hero-viewport {
   min-height: 100vh;
   min-height: 100svh;
 }
 
-/* Gentle reveal utility — respects prefers-reduced-motion */
-.reveal-item {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* Secondary full-bleed scene sizing */
+.scene-viewport {
+  min-height: 68vh;
+  min-height: 68svh;
 }
 
-.reveal-item.is-visible {
-  opacity: 1;
+/* Responsive focal-point positioning: bias right on portrait/narrow screens so
+   faces and equipment stay visible beside/above overlaid typography. */
+.hero-photo-pos {
+  object-position: 68% 22%;
+}
+
+.scene-photo-pos {
+  object-position: 68% center;
+}
+
+/* Tablet & Portrait sticky scroll stage: bounded heights prevent excessive
+   vertical stretching of 16:9 photos on tall portrait screens (768x1024..1024x1366). */
+@media (min-width: 768px) {
+  .hero-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: clamp(640px, 84svh, 860px);
+  }
+
+  .scene-sticky-stage {
+    position: sticky;
+    top: 0;
+    height: clamp(540px, 76svh, 760px);
+  }
+}
+
+/* Desktop Landscape (1280x720..1920x1080): full-height cinematic pinned scroll */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .hero-sticky-stage {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .scene-sticky-stage {
+    height: 90vh;
+    height: 90svh;
+  }
+
+  .hero-photo-pos,
+  .scene-photo-pos {
+    object-position: center;
+  }
+}
+
+/* Controlled CMS Navy (#174785 -> rgb(23, 71, 133)) readability scrims.
+   Strong navy behind left/bottom typography, fading smoothly to transparent
+   so subjects and sunlit clinic architecture stay natural on the right. */
+.hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(23, 71, 133, 0.86) 0%,
+    rgba(23, 71, 133, 0.58) 44%,
+    rgba(23, 71, 133, 0.14) 72%,
+    rgba(23, 71, 133, 0) 100%
+  );
+}
+
+.scene-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(23, 71, 133, 0.86) 0%,
+    rgba(23, 71, 133, 0.54) 44%,
+    rgba(23, 71, 133, 0.14) 72%,
+    rgba(23, 71, 133, 0) 100%
+  );
+}
+
+/* Tablet / portrait diagonal navy wash ensures left-bottom blocks stay high-contrast */
+@media (min-width: 768px) {
+  .hero-scrim {
+    background: linear-gradient(
+      28deg,
+      rgba(23, 71, 133, 0.86) 0%,
+      rgba(23, 71, 133, 0.58) 42%,
+      rgba(23, 71, 133, 0.16) 66%,
+      rgba(23, 71, 133, 0) 88%
+    );
+  }
+
+  .scene-scrim {
+    background: linear-gradient(
+      28deg,
+      rgba(23, 71, 133, 0.86) 0%,
+      rgba(23, 71, 133, 0.56) 42%,
+      rgba(23, 71, 133, 0.16) 66%,
+      rgba(23, 71, 133, 0) 88%
+    );
+  }
+}
+
+/* Desktop landscape clean left-to-right gradient */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .hero-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(23, 71, 133, 0.78) 0%,
+      rgba(23, 71, 133, 0.52) 32%,
+      rgba(23, 71, 133, 0.15) 54%,
+      rgba(23, 71, 133, 0) 76%
+    );
+  }
+
+  .scene-scrim {
+    background: linear-gradient(
+      102deg,
+      rgba(23, 71, 133, 0.8) 0%,
+      rgba(23, 71, 133, 0.52) 34%,
+      rgba(23, 71, 133, 0.14) 56%,
+      rgba(23, 71, 133, 0) 76%
+    );
+  }
+}
+
+/* ==========================================================================
+   Micro-interactions: Buttons & Mobile Drawer (GPU-only transform/opacity)
+   ========================================================================== */
+.btn-motion {
+  transition:
+    background-color var(--dur-hover) var(--ease-cms),
+    border-color var(--dur-hover) var(--ease-cms),
+    color var(--dur-hover) var(--ease-cms),
+    transform var(--dur-hover) var(--ease-cms);
+}
+
+.btn-motion:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.btn-motion:active:not(:disabled) {
   transform: translateY(0);
 }
 
+/* ==========================================================================
+   Initial Load Choreography (Navbar & Hero)
+   ========================================================================== */
+@keyframes cmsNavEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cmsLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cmsFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cmsOverlayEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-ready .anim-nav-enter {
+  animation: cmsNavEnter var(--dur-nav) var(--ease-cms) both;
+}
+
+.motion-ready .anim-hero-line {
+  display: block;
+  animation: cmsLineReveal var(--dur-hero-text) var(--ease-cms) both;
+}
+
+.motion-ready .anim-hero-up {
+  animation: cmsFadeUp var(--dur-hero-copy) var(--ease-cms) both;
+}
+
+.motion-ready .anim-overlay-enter {
+  animation: cmsOverlayEnter 260ms var(--ease-cms) both;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Text Reveals (activated only when .motion-ready is set)
+   ========================================================================== */
+.motion-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-cms),
+    transform var(--dur-reveal) var(--ease-cms);
+  will-change: opacity, transform;
+}
+
+.motion-ready .reveal-item.reveal-copy {
+  transform: translateY(14px);
+  transition:
+    opacity 500ms var(--ease-cms),
+    transform 500ms var(--ease-cms);
+}
+
+.motion-ready .reveal-item.is-visible,
+.motion-ready .reveal-item.reveal-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+/* ==========================================================================
+   Directional Clip-Path + Scale (1.06 -> 1.0) Image Reveal System
+   ========================================================================== */
+.motion-ready .img-reveal-mask {
+  transition: clip-path var(--dur-img-reveal) var(--ease-cms);
+  transition-delay: var(--img-delay, 0ms);
+  will-change: clip-path;
+}
+
+.motion-ready .img-reveal-ltr {
+  clip-path: inset(0 100% 0 0);
+}
+
+.motion-ready .img-reveal-rtl {
+  clip-path: inset(0 0 0 100%);
+}
+
+.motion-ready .img-reveal-btt {
+  clip-path: inset(100% 0 0 0);
+}
+
+.motion-ready .img-reveal-diag {
+  clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+}
+
+.motion-ready .img-reveal-mask.is-revealed {
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+.motion-ready .img-reveal-diag.is-revealed {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.motion-ready .img-reveal-scale {
+  transform: scale(1.06);
+  transition: transform var(--dur-img-reveal) var(--ease-cms);
+  transition-delay: var(--img-delay, 0ms);
+  will-change: transform;
+}
+
+.motion-ready .img-reveal-scale.is-revealed {
+  transform: scale(1);
+  will-change: auto;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility Override
+   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal-item {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .hero-sticky-stage,
+  .scene-sticky-stage {
+    position: relative !important;
+    height: auto !important;
+  }
+
+  .motion-ready .anim-nav-enter,
+  .motion-ready .anim-hero-line,
+  .motion-ready .anim-hero-up,
+  .motion-ready .anim-overlay-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .motion-ready .reveal-item,
+  .motion-ready .reveal-item.reveal-copy,
+  .motion-ready .img-reveal-mask,
+  .motion-ready .img-reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .btn-motion:hover:not(:disabled),
+  .btn-motion:active:not(:disabled) {
+    transform: none !important;
   }
 
   *,

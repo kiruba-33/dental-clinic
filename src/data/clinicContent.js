@@ -1,66 +1,61 @@
 /**
- * Centralized content, media registry, and clearly marked placeholders.
- * Swap image files in /public/images/ or update paths/metadata here once
- * final clinic branding, photography, and verified practitioner details are ready.
+ * Centralized CMS Dental Care content, brand logo, photography, and placeholders.
+ * Verified clinic details (address, phone, clinician bios, Google Reviews) can be
+ * updated here without changing layout components.
  */
 
-export const MEDIA = {
-  heroPortrait: {
-    src: "/images/hero-dentist-cutout.webp",
-    alt: "Smiling dentist in a white clinical coat with arms crossed",
-    caption: "CLINICIAN PORTRAIT PLACEHOLDER",
+export const BRAND = {
+  name: "CMS Dental Care",
+  logo: {
+    src: "/images/cms-dental-care.svg",
+    alt: "CMS Dental Care",
+    width: 960,
+    height: 429,
   },
-  heroTrustAvatars: [
-    { src: "/images/avatar-1.webp", alt: "Patient portrait placeholder 1" },
-    { src: "/images/avatar-2.webp", alt: "Patient portrait placeholder 2" },
-    { src: "/images/avatar-3.webp", alt: "Patient portrait placeholder 3" },
-    { src: "/images/avatar-4.webp", alt: "Patient portrait placeholder 4" },
-  ],
+  tagline:
+    "Thoughtful dental care combining clinical clarity, modern treatment environments, and a calm patient experience.",
+};
+
+export const MEDIA = {
+  heroFeature: {
+    src: "/images/hero-smile.webp",
+    alt: "Smiling patient seated comfortably in a sunlit modern dental studio consulting with her clinician",
+  },
   clinicIntro: {
     src: "/images/clinic-intro.webp",
-    alt: "Relaxed patient smiling comfortably in a sunlit sage-toned dental suite",
-    caption: "FIG. 02 — AT EASE",
+    alt: "Patient smiling comfortably inside a bright modern dental suite",
   },
   dentistPortrait: {
     src: "/images/dentist-portrait.webp",
-    alt: "Dentist in sage clinical attire preparing treatment lighting in a sunlit room",
-    caption: "CLINICIAN PORTRAIT PLACEHOLDER",
+    alt: "Clinician preparing overhead lighting inside a sunlit dental suite",
   },
   clinicSuite: {
     src: "/images/clinic-suite.webp",
-    alt: "Bright modern dental treatment room with natural daylight and indoor greenery",
-    caption: "TREATMENT SUITE — STOCK PLACEHOLDER",
+    alt: "Clean, sunlit contemporary dental treatment room and equipment",
+  },
+  clinicScene2: {
+    src: "/images/clinic-scene-2.webp",
+    alt: "Minimalist sunlit contemporary dental suite with calm architectural lines and sky-white chair",
   },
   patientComfort: {
     src: "/images/patient-comfort.webp",
-    alt: "Smiling patient outdoors in warm natural light",
-    caption: "PATIENT WELLBEING — STOCK PLACEHOLDER",
+    alt: "Smiling patient in natural daylight reflecting a calm dental experience",
   },
 };
 
-export const CLINIC_PLACEHOLDERS = {
-  wordmark: "[ Clinic Wordmark ]",
-  wordmarkSub: "Dental Practice · Identity Placeholder",
-  clinicName: "[ Clinic Name Placeholder ]",
-  tagline: "Thoughtful dental care shaped around comfort, clarity, and natural aesthetics.",
-  addressLine1: "[ Street Address & Suite Placeholder ]",
-  addressLine2: "[ Neighbourhood, City, Postal Code ]",
+export const CLINIC_INFO = {
+  addressLine1: "[ Clinic Street Address & Suite ]",
+  addressLine2: "[ City, State, Postal Code ]",
   phone: "[ +00 000 000 0000 ]",
   whatsapp: "[ +00 000 000 0000 ]",
-  email: "[ appointments@clinic-placeholder.example ]",
-  bookingUrl: "#appointment-booking-placeholder",
+  email: "[ care@cmsdentalcare.example ]",
+  bookingUrl: "#appointment-booking",
   hours: [
     { days: "Monday – Friday", time: "[ 09:00 AM – 06:00 PM ]" },
     { days: "Saturday", time: "[ 09:00 AM – 02:00 PM ]" },
     { days: "Sunday", time: "[ Closed / By Appointment ]" },
   ],
 };
-
-export const HERO_NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Treatments", href: "#treatments" },
-  { label: "Contact Us", href: "#contact" },
-];
 
 export const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -70,6 +65,31 @@ export const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
+/**
+ * Editable numbered philosophy principles inspired by Dental Care Seattle.
+ * Confirm final wording with the clinic before launch.
+ */
+export const PHILOSOPHY_PRINCIPLES = [
+  {
+    number: "01",
+    title: "Patient-first approach.",
+    description:
+      "Every appointment begins by listening to your comfort needs, priorities, and questions without rushing.",
+  },
+  {
+    number: "02",
+    title: "Clear communication.",
+    description:
+      "Straightforward explanations of clinical findings and treatment options so you always feel informed.",
+  },
+  {
+    number: "03",
+    title: "Thoughtful dental care.",
+    description:
+      "Conservative, attentive care focused on preserving natural tooth health and long-term comfort.",
+  },
+];
+
 export const TREATMENTS = [
   {
     number: "01",
@@ -77,32 +97,35 @@ export const TREATMENTS = [
     title: "General Dentistry",
     subtitle: "Preventive & Routine Care",
     description:
-      "Thorough, unhurried examinations, gentle cleanings, and conservative restorative care focused on preserving your natural teeth for the long term.",
+      "Thorough clinical examinations, gentle cleanings, and conservative restorative care designed to protect long-term oral health.",
     image: "/images/treatment-general.webp",
-    alt: "Clinician performing a gentle dental checkup under warm indirect lighting",
-    aspect: "aspect-[4/3]",
+    width: 1000,
+    height: 1498,
+    alt: "Clinician performing a gentle routine dental examination",
   },
   {
     number: "02",
     id: "cosmetic-dentistry",
     title: "Cosmetic Dentistry",
-    subtitle: "Refined Aesthetic Balance",
+    subtitle: "Natural Aesthetic Balance",
     description:
-      "Subtle, natural-looking smile enhancements tailored to facial proportions, enamel texture, and individual preferences—never overdone.",
+      "Refined smile enhancements tailored around natural tooth proportions, enamel texture, and individual preferences.",
     image: "/images/treatment-cosmetic.webp",
-    alt: "Close-up of natural tooth shade matching for cosmetic restoration",
-    aspect: "aspect-[4/5]",
+    width: 1000,
+    height: 666,
+    alt: "Precision shade matching for natural cosmetic dental care",
   },
   {
     number: "03",
     id: "dental-implants",
     title: "Dental Implants",
-    subtitle: "Lasting Structural Restoration",
+    subtitle: "Restorative Tooth Replacement",
     description:
-      "Carefully planned tooth replacement designed to restore natural bite function, comfort, and seamless harmony with surrounding teeth.",
+      "Carefully planned implant restorations built to restore comfortable bite function and blend seamlessly with your smile.",
     image: "/images/treatment-implants.webp",
-    alt: "Minimalist, sunlit dental suite prepared for restorative implant care",
-    aspect: "aspect-[4/5]",
+    width: 1000,
+    height: 1500,
+    alt: "Modern dental treatment room prepared for restorative implant care",
   },
   {
     number: "04",
@@ -110,109 +133,122 @@ export const TREATMENTS = [
     title: "Teeth Whitening",
     subtitle: "Gentle Shade Brightening",
     description:
-      "Measured, sensitivity-conscious brightening options aimed at lifting everyday staining while respecting natural tooth translucency.",
+      "Sensitivity-conscious brightening treatments aimed at lifting surface staining while respecting natural enamel.",
     image: "/images/treatment-whitening.webp",
-    alt: "Warm natural portrait highlighting an authentic, bright smile",
-    aspect: "aspect-[4/3]",
+    width: 1000,
+    height: 1500,
+    alt: "Warm portrait showing a bright, natural smile",
   },
   {
     number: "05",
     id: "orthodontics",
     title: "Orthodontics",
-    subtitle: "Thoughtful Alignment",
+    subtitle: "Modern Alignment Care",
     description:
-      "Discreet alignment solutions tailored to guide teeth comfortably into healthier function and balanced symmetry at your pace.",
+      "Discreet, thoughtfully guided alignment options to support healthier bite symmetry and lasting comfort.",
     image: "/images/treatment-orthodontics.webp",
-    alt: "Hand holding a clear orthodontic aligner against a neutral backdrop",
-    aspect: "aspect-[4/5]",
+    width: 1000,
+    height: 1500,
+    alt: "Clear orthodontic aligner held against a clean light backdrop",
   },
   {
     number: "06",
     id: "root-canal",
     title: "Root Canal Treatment",
-    subtitle: "Calm Endodontic Relief",
+    subtitle: "Precise Endodontic Relief",
     description:
-      "Calm, precise endodontic care focused on relieving discomfort, preserving your natural tooth structure, and supporting smooth recovery.",
+      "Focused, comfortable endodontic care aimed at relieving pain, preserving your natural tooth, and supporting recovery.",
     image: "/images/treatment-endodontics.webp",
-    alt: "Dental mirror reflecting a clean tooth surface during a careful checkup",
-    aspect: "aspect-[4/3]",
+    width: 1000,
+    height: 1500,
+    alt: "Dental mirror examination during gentle endodontic care",
   },
 ];
 
-export const DENTIST_PROFILE = {
-  name: "[ Dr. Full Name — Placeholder ]",
-  role: "[ Principal Dentist & Clinical Lead ]",
-  qualifications: "[ Qualifications Placeholder — e.g. BDS, MDS ]",
-  experience: "[ XX+ Years of Clinical Experience ]",
-  philosophyQuote:
-    "“[ Placeholder for the dentist’s personal note on listening patiently and delivering calm, respectful care. ]”",
-  bioParagraphs: [
-    "[ Placeholder for clinician biography: Introduce the lead dentist’s clinical background, educational training, and areas of focus in gentle preventive and restorative dentistry. ]",
-    "[ Placeholder for personal approach: Highlight how appointments are structured around clear communication, unhurried conversations, and helping anxious or first-time visitors feel genuinely supported. ]",
-  ],
-};
+export const DENTIST_TEAM = [
+  {
+    id: "lead-dentist",
+    name: "[ Dr. Full Name — Placeholder ]",
+    role: "[ Principal Dentist ]",
+    qualifications: "[ Qualifications Placeholder ]",
+    experience: "[ Experience Placeholder ]",
+    bio: "[ Placeholder for lead dentist introduction: add verified education, clinical areas of focus, and approach to patient comfort once confirmed. ]",
+    image: "/images/dentist-portrait.webp",
+    alt: "Clinician adjusting overhead lighting inside a sunlit dental suite",
+  },
+  {
+    id: "associate-dentist",
+    name: "[ Associate Clinician — Placeholder ]",
+    role: "[ Dentist / Specialist Role ]",
+    qualifications: "[ Qualifications Placeholder ]",
+    experience: "[ Experience Placeholder ]",
+    bio: "[ Placeholder for additional team member profile: replace with verified clinician biography and portrait when supplied by CMS Dental Care. ]",
+    image: null,
+    alt: "Team member portrait placeholder",
+  },
+  {
+    id: "hygiene-lead",
+    name: "[ Clinical Team Member — Placeholder ]",
+    role: "[ Dental Hygiene & Patient Care ]",
+    qualifications: "[ Credentials Placeholder ]",
+    experience: "[ Experience Placeholder ]",
+    bio: "[ Placeholder for clinical care team profile: replace with verified practitioner details and photography. ]",
+    image: null,
+    alt: "Team member portrait placeholder",
+  },
+];
 
 export const CLINIC_EXPERIENCE_PILLARS = [
   {
-    number: "01",
-    title: "Clinic Interiors",
-    detail:
-      "Warm ivory tones, natural daylight, and tactile materials replace harsh clinical glare to help you settle in calmly from the moment you arrive.",
+    id: "patient-focused",
+    title: "Calm Treatment Suites",
+    description:
+      "Bright, uncrowded clinical rooms arranged with soft natural daylight to help patients feel settled from arrival.",
   },
   {
-    number: "02",
-    title: "Treatment Rooms",
-    detail:
-      "Private, unhurried suites arranged for visual quiet and physical ease, giving every consultation the time and focus it deserves.",
+    id: "modern-approach",
+    title: "Equipment & Care Workflow",
+    description:
+      "[ Placeholder for confirmed clinical equipment and diagnostic tools used by CMS Dental Care—no unverified claims added. ]",
   },
   {
-    number: "03",
-    title: "Equipment & Technology",
-    detail:
-      "[ Placeholder for clinic’s actual diagnostic imaging, chairs, and treatment equipment once finalized—no unverified claims added. ]",
-  },
-  {
-    number: "04",
+    id: "hygiene-safety",
     title: "Hygiene & Sterilization",
-    detail:
-      "[ Placeholder for clinic’s verified sterilization workflow, instrument protocols, and infection-control standards. ]",
+    description:
+      "[ Placeholder for verified instrument sterilization and clinic safety protocols supplied by CMS Dental Care. ]",
   },
 ];
 
-/**
- * Structured schema ready for future Google Reviews API or widget integration.
- * Replace placeholder items with verified patient reviews fetched from Google Places.
- */
 export const GOOGLE_REVIEWS_CONFIG = {
   integrationStatus: "Google Reviews Integration Ready",
   placeIdPlaceholder: "[ GOOGLE_PLACE_ID ]",
   placeholders: [
     {
       id: "review-slot-1",
-      slotLabel: "Patient Review Slot 01",
+      slotLabel: "Review Slot 01",
       quote:
-        "[ Verified Google Review placeholder — Replace with genuine patient feedback describing their visit experience, comfort, and care. ]",
+        "[ Verified Google Review placeholder — Replace with genuine patient feedback once connected to CMS Dental Care’s Google profile. ]",
       author: "[ Patient Name Placeholder ]",
       treatment: "[ Treatment Category ]",
-      source: "Google Review · Placeholder",
+      source: "Google Reviews",
     },
     {
       id: "review-slot-2",
-      slotLabel: "Patient Review Slot 02",
+      slotLabel: "Review Slot 02",
       quote:
-        "[ Verified Google Review placeholder — Replace with authentic words from a returning patient about clarity, gentleness, and clinic atmosphere. ]",
+        "[ Verified Google Review placeholder — Replace with authentic patient words regarding comfort, clarity, and clinical care. ]",
       author: "[ Patient Name Placeholder ]",
       treatment: "[ Treatment Category ]",
-      source: "Google Review · Placeholder",
+      source: "Google Reviews",
     },
     {
       id: "review-slot-3",
-      slotLabel: "Patient Review Slot 03",
+      slotLabel: "Review Slot 03",
       quote:
-        "[ Verified Google Review placeholder — Replace with verified patient reflection once the clinic’s Google Business profile is connected. ]",
+        "[ Verified Google Review placeholder — Ready to display verified patient experiences without fabricated ratings or names. ]",
       author: "[ Patient Name Placeholder ]",
       treatment: "[ Treatment Category ]",
-      source: "Google Review · Placeholder",
+      source: "Google Reviews",
     },
   ],
 };

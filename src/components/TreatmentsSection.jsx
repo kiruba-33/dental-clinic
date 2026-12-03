@@ -1,100 +1,98 @@
 import { TREATMENTS } from "../data/clinicContent";
+import ImageReveal from "./ImageReveal";
 import Reveal from "./Reveal";
+
+const TREATMENT_DIRECTIONS = ["left-to-right", "bottom-to-top", "right-to-left"];
 
 export default function TreatmentsSection({ onSelectTreatment }) {
   return (
     <section
       id="treatments"
-      className="border-t border-[var(--border-subtle)] bg-ivory py-20 sm:py-24 lg:py-32"
+      className="scroll-mt-20 border-t border-line bg-ice py-16 sm:py-20 lg:scroll-mt-24 lg:py-28"
     >
       <div className="mx-auto max-w-editorial px-5 sm:px-8 lg:px-12">
-        {/* Editorial header row */}
-        <Reveal className="flex flex-col justify-between gap-6 border-b border-[var(--border-subtle)] pb-10 lg:flex-row lg:items-end">
-          <div>
-            <div className="flex items-center gap-3.5">
-              <span className="h-px w-8 bg-olive" aria-hidden="true" />
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-sage">
-                02 — Treatments
+        {/* Section header */}
+        <div className="flex flex-col justify-between gap-6 border-b border-line pb-10 lg:flex-row lg:items-end">
+          <Reveal variant="heading">
+            <div className="flex items-center gap-3">
+              <span className="h-[2px] w-7 bg-sky" aria-hidden="true" />
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-navy">
+                Treatments
               </p>
             </div>
-            <h2 className="mt-5 max-w-[15ch] font-serif text-[2.1rem] leading-[1.12] tracking-[-0.01em] text-charcoal sm:text-[2.6rem] lg:text-[2.95rem]">
+            <h2 className="mt-4 max-w-[18ch] text-[1.9rem] font-bold leading-[1.16] tracking-[-0.02em] text-navy sm:text-[2.35rem] lg:text-[2.75rem]">
               Complete care for every smile.
             </h2>
-          </div>
+          </Reveal>
 
-          <div className="max-w-[42ch] lg:text-right">
-            <p className="text-[15.5px] leading-[1.7] text-charcoal-muted">
-              From preventive checkups to restorative and orthodontic care, each
-              treatment is planned carefully around natural function and comfort.
+          <Reveal
+            variant="copy"
+            delayMs={90}
+            className="max-w-[44ch] text-[15.5px] leading-[1.7] text-muted"
+          >
+            <p>
+              From preventive checkups to restorative, aesthetic, and orthodontic
+              care, every treatment is tailored around long-term oral health.
             </p>
-            <p className="mt-2 text-[11px] uppercase tracking-[0.18em] text-olive">
-              Index 01 — 06
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        {/* Asymmetric editorial 2-column image-led gallery */}
-        <div className="mt-14 grid grid-cols-1 gap-x-12 gap-y-16 md:grid-cols-2 lg:mt-16 lg:gap-x-16 lg:gap-y-20">
+        {/* Structured frameless treatment discovery grid */}
+        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-10 sm:mt-12 md:grid-cols-2 md:gap-y-12 lg:mt-14 lg:grid-cols-3 lg:gap-x-10 lg:gap-y-14">
           {TREATMENTS.map((treatment, index) => {
-            const isRightColumn = index % 2 === 1;
-            const useOrganicArch = index === 1 || index === 4;
-
+            const stagger = (index % 3) * 120;
+            const direction = TREATMENT_DIRECTIONS[index % 3];
             return (
-              <Reveal
+              <article
                 key={treatment.id}
-                delayMs={(index % 2) * 90}
-                as="article"
-                className={`group flex flex-col border-b border-[var(--border-subtle)] pb-9 ${
-                  isRightColumn ? "md:mt-14 lg:mt-20" : ""
-                }`}
+                className="group flex flex-col justify-between border-b border-line pb-7 transition-colors duration-200 hover:border-sky"
               >
-                {/* Image crop */}
-                <div
-                  className={`overflow-hidden bg-sand ${
-                    useOrganicArch
-                      ? "rounded-t-[140px] sm:rounded-t-[180px]"
-                      : ""
-                  }`}
-                >
-                  <img
-                    src={treatment.image}
-                    alt={treatment.alt}
-                    loading="lazy"
-                    className={`${treatment.aspect} w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]`}
-                  />
-                </div>
+                <div>
+                  <ImageReveal
+                    direction={direction}
+                    delayMs={stagger}
+                    className="rounded-[6px] border border-line bg-pure"
+                  >
+                    <img
+                      src={treatment.image}
+                      alt={treatment.alt}
+                      width={treatment.width}
+                      height={treatment.height}
+                      loading="lazy"
+                      className="aspect-[4/3] w-full object-cover object-[50%_28%] transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </ImageReveal>
 
-                {/* Metadata & title row */}
-                <div className="mt-6 flex items-baseline justify-between gap-4">
-                  <div className="flex items-baseline gap-4">
-                    <span className="font-serif text-sm tracking-wider text-sage">
-                      {treatment.number}
-                    </span>
-                    <div>
-                      <h3 className="font-serif text-[1.5rem] leading-[1.2] text-charcoal sm:text-[1.7rem]">
+                  <Reveal variant="copy" delayMs={stagger + 70}>
+                    <div className="mt-5 flex items-baseline justify-between gap-3">
+                      <h3 className="text-[1.25rem] font-bold leading-[1.3] text-navy">
                         {treatment.title}
                       </h3>
-                      <p className="mt-1 text-[11.5px] font-medium uppercase tracking-[0.14em] text-olive">
-                        {treatment.subtitle}
-                      </p>
+                      <span className="text-[12px] font-bold tracking-[0.12em] text-sky">
+                        {treatment.number}
+                      </span>
                     </div>
-                  </div>
+
+                    <p className="mt-1 text-[11.5px] font-bold uppercase tracking-[0.12em] text-muted">
+                      {treatment.subtitle}
+                    </p>
+
+                    <p className="mt-3 text-[14.5px] leading-[1.68] text-muted">
+                      {treatment.description}
+                    </p>
+                  </Reveal>
                 </div>
 
-                <p className="mt-4 max-w-[48ch] text-[15.5px] leading-[1.7] text-charcoal-muted">
-                  {treatment.description}
-                </p>
-
-                <div className="mt-6">
+                <Reveal variant="copy" delayMs={stagger + 110} className="mt-5 pt-1">
                   <button
                     type="button"
                     onClick={() => onSelectTreatment(treatment.title)}
-                    className="inline-flex min-h-[44px] items-center border-b border-[var(--border-strong)] pb-0.5 text-[13.5px] font-medium tracking-[0.02em] text-forest transition-colors hover:border-forest hover:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                    className="btn-motion inline-flex min-h-[44px] items-center border-b-2 border-transparent py-1 text-[13.5px] font-semibold text-navy hover:border-sky hover:text-navy-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
                   >
-                    Inquire about {treatment.title}
+                    Book {treatment.title} Consultation
                   </button>
-                </div>
-              </Reveal>
+                </Reveal>
+              </article>
             );
           })}
         </div>
